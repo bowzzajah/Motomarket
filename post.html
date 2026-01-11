@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pasang Iklan</title>
+<style>
+  body{font-family:Arial;background:#fafafa;margin:0;}
+  header{background:#4a3aff;color:#fff;padding:15px;}
+  nav a{color:white; margin-right:20px;}
+  .container{padding:20px;}
+  input, textarea, button{padding:8px;width:100%;margin:5px 0;}
+</style>
+</head>
+<link rel="stylesheet" href="css.css">
+<body>
+<header>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="post.html">Pasang Iklan</a>
+    <a href="contact.html">Contact</a>
+    <a href="about.html">About</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="index.html" onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h3>Pasang Iklan Baru</h3>
+  <input id="judul" placeholder="Judul Motor">
+  <input id="harga" placeholder="Harga">
+  <textarea id="deskripsi" placeholder="Deskripsi"></textarea>
+  <input type="file" id="gambar" accept="image/*">
+  <button onclick="addProduct()">Posting</button>
+</div>
+
+<script src="app.js"></script>
+<script>checkAuth();</script>
+</body>
+</html>

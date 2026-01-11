@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>MotoMarket - Home</title>
+
+<style>
+  body{font-family:Arial;background:#fafafa;margin:0;}
+  header{background:#4a3aff;color:#fff;padding:15px;}
+  nav a{color:white; margin-right:20px; text-decoration:none;}
+  .container{padding:20px;}
+  .card{background:white;padding:10px;margin:10px 0;border-radius:6px;}
+</style>
+
+<link rel="stylesheet" href="css.css">
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="post.html">Pasang Iklan</a>
+    <a href="contact.html">Contact</a>
+    <a href="about.html">About</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="chat.html">Chat</a>
+    <a href="profile.html">Profil</a>
+    <a href="index.html" onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h3>Daftar Iklan Motor Bekas</h3>
+  <p id="welcome"></p>
+
+  <input 
+    type="text" 
+    id="searchInput" 
+    placeholder="Cari motor, harga, atau deskripsi..."
+    style="width:100%; padding:10px; margin-bottom:15px;"
+    onkeyup="searchProduct()"
+  />
+<div id="productList"></div>
+</div>
+
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script>
+  cekLogin();
+  renderProducts();
+</script>
+
+</body>
+</html>

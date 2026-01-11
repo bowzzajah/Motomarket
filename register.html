@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Daftar Akun - MotoMarket</title>
+<style>
+ body { font-family: Arial; background:#eee; text-align:center; padding:50px; }
+ .box { background:white; padding:20px; width:300px; margin:auto; border-radius:6px; }
+ input, button { padding:8px; margin:5px 0; width:100%; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h3>Buat Akun Baru</h3>
+
+  <form id="registerForm">
+    <input type="text" id="regNama" placeholder="Nama Lengkap" required>
+    <input type="email" id="regEmail" placeholder="Email" required>
+    <input type="text" id="regHp" placeholder="No HP">
+    <input type="password" id="regPassword" placeholder="Password" required>
+    <button type="submit">Daftar</button>
+  </form>
+
+  <a href="index.html">Sudah punya akun?</a>
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>

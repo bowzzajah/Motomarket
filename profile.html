@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Profil Saya - MotoMarket</title>
+
+<style>
+  body {
+    font-family: Arial;
+    background: #f4f4f4;
+    margin: 0;
+  }
+  header {
+    background: #4a3aff;
+    color: white;
+    padding: 15px;
+  }
+  nav a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+  }
+  .container {
+    max-width: 500px;
+    background: white;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 6px;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+  }
+  button {
+    background: #4a3aff;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="post.html">Pasang Iklan</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="profile.html">Profil</a>
+    <a href="index.html" onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h3>Profil Saya</h3>
+
+  <label>Nama</label>
+  <input type="text" id="nama">
+
+  <label>Email</label>
+  <input type="email" id="email" disabled>
+
+  <label>No HP</label>
+  <input type="text" id="phone">
+
+  <label>Alamat</label>
+  <textarea id="alamat"></textarea>
+
+  <button onclick="updateProfile()">Simpan Perubahan</button>
+</div>
+
+<script>
+
+function cekLogin() {
+  const user = localStorage.getItem("user");
+  if (!user) {
+    alert("Silakan login dulu");
+    window.location.href = "index.html";
+  }
+}
+cekLogin();
+
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+document.getElementById("nama").value = user.nama || "";
+document.getElementById("email").value = user.email || "";
+document.getElementById("phone").value = user.phone || "";
+document.getElementById("alamat").value = user.alamat || "";
+
+
+function updateProfile() {
+  user.nama = document.getElementById("nama").value;
+  user.phone = document.getElementById("phone").value;
+  user.alamat = document.getElementById("alamat").value;
+
+  localStorage.setItem("user", JSON.stringify(user));
+  alert("Profil berhasil diperbarui");
+}
+
+
+function logout() {
+  localStorage.removeItem("user");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

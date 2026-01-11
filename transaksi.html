@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Transaksi - MotoMarket</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f2f3f7;
+    margin: 0;
+  }
+  header {
+    background: #4a3aff;
+    padding: 15px;
+    color: white;
+  }
+  nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+  }
+  .container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+  .card img {
+    width: 300px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .info {
+    flex: 1;
+  }
+  .info h3 {
+    margin-top: 0;
+  }
+  .price {
+    font-size: 20px;
+    color: #4a3aff;
+    font-weight: bold;
+  }
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  .total {
+    background: #f4f4ff;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 6px;
+    font-size: 18px;
+  }
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    background: #4a3aff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #372bcc;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="profile.html">Profil</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="index.html" onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card">
+    <img id="img" alt="Gambar Produk">
+    <div class="info">
+      <h3 id="judul"></h3>
+      <p id="deskripsi"></p>
+      <p class="price">Harga: Rp <span id="harga"></span></p>
+
+      <label>DP (Opsional)</label>
+      <input type="text" id="dp" readonly>
+      <label>Pelunasan</label>
+      <input type="text" id="pelunasan" readonly>
+
+      <label>Metode Pembayaran</label>
+        <select id="metode">
+          <option value="">-- Pilih Metode --</option>
+          <optgroup label="Transfer Bank">
+            <option value="bca">BCA</option>
+            <option value="bri">BRI</option>
+            <option value="bni">BNI</option>
+            <option value="mandiri">Mandiri</option>
+          </optgroup>
+          <optgroup label="E-Wallet">
+            <option value="dana">DANA</option>
+            <option value="gopay">GoPay</option>
+            <option value="ovo">OVO</option>
+          </optgroup>
+        </select>
+
+<div class="total">
+  <div id="infoPembayaran"></div>
+  Total Bayar: <b>Rp <span id="total"></span></b>
+</div>
+
+
+      <div class="total">
+        Total Bayar: <b>Rp <span id="total"></span></b>
+      </div>
+
+      <button id="btnDP" onclick="bayarDP()">Bayar DP</button>
+<button id="btnPelunasan" onclick="bayarPelunasan()" disabled>Bayar Pelunasan</button>
+
+    </div>
+  </div>
+</div>
+
+<script src="transaksi.js"></script>
+
+</body>
+</html>
